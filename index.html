@@ -106,7 +106,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv input.search{max-width:360px;font-size:15px}
 .lv #about summary{font-size:var(--cap);color:var(--muted)}
 .lv #about li{font-size:var(--cap);color:var(--muted)}
-.lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+.lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lv .foot{padding:18px 22px}
 </style>
 </head>
 <body>
@@ -177,7 +178,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 
   <details class="fold band dark">
     <summary><h2>When you go: year × month</h2></summary>
-    <p class="sub">Darker = more days at live music that month. Tap a cell for what you saw.</p>
+    <p class="sub">Darker = more days at live music that month. Tap a cell to see the shows.</p>
     <div class="chart" data-draw="heat"></div>
   </details>
 
@@ -191,7 +192,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
   <div class="grid2 band dark">
     <section>
       <h2>Most-seen artists, across the years</h2>
-      <p class="sub">Each dot is a year you saw them; bigger = more than once.</p>
+      <p class="sub">Each dot is a year they were seen; bigger = more than once.</p>
       <div class="chart" data-draw="timeline"></div>
     </section>
     <section>
@@ -213,16 +214,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
     </div>
   </section>
 
-  <details id="about" class="band dark">
-    <summary>How these numbers are counted</summary>
-    <ul>
-      <li>A show is one entry in the log; a set is one act you saw there. Acts you missed are left out.</li>
-      <li>Genres are tagged per headliner. Festivals get their own group unless they lean clearly one way (EDM, metal, local).</li>
-      <li>A trip abroad is a run of overseas shows in one country with no more than five days between them.</li>
-      <li>A multi-day festival is one show, however many acts you saw. Your logged dates are the days you actually went, and those count toward days out. Cancelled festival days don't count as days held.</li>
-    </ul>
-    <div class="stamp">Snapshot of 29 Nov 2026</div>
-  </details>
+  <footer class="band dark foot"><div class="stamp">As of 30 Nov 2026</div></footer>
 </div>
 
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -336,7 +328,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
   document.querySelectorAll('[data-f]').forEach(e => { e.textContent = String(Fv[e.dataset.f]); });
   const f = concerts.filter(c => c.kind === 'Festival');
   const fs = document.querySelector('[data-draw="fest-sub"]');
-  if (fs) fs.textContent = 'You went to ' + d3.sum(f, c => +c.attended) + ' of the ' + d3.sum(f, c => +c.fest_held) + ' festival days that actually ran, and stayed for the full run at ' + f.filter(c => +c.attended >= +c.fest_held).length + ' of ' + f.length + ' festivals.';
+  if (fs) fs.textContent = d3.sum(f, c => +c.attended) + ' of ' + d3.sum(f, c => +c.fest_held) + ' festival days attended · full run at ' + f.filter(c => +c.attended >= +c.fest_held).length + ' of ' + f.length + ' festivals.';
 })();
 
 // ---- shortlist (snapshot)
