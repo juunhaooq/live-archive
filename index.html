@@ -214,7 +214,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
     </div>
   </section>
 
-  <footer class="band dark foot"><div class="stamp">As of 30 Nov 2026</div></footer>
+  <footer class="band dark foot"><div class="stamp">As of 1 Dec 2026</div></footer>
 </div>
 
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -382,8 +382,9 @@ function stacked(el, data, years, keys, colors, label, tipf) {
     g.append('rect').attr('x', d => x(d.year)).attr('width', x.bandwidth()).attr('y', d => y(b0(d) + d[k])).attr('height', d => y(b0(d)) - y(b0(d) + d[k])).style('fill', colors[i]);
     base = d => b0(d) + d[k];
   });
-  if (x.bandwidth() >= 16) g.filter(d => tot(d) > 0).append('text').attr('x', d => x(d.year) + x.bandwidth() / 2).attr('y', d => y(tot(d)) - 4)
-    .attr('text-anchor', 'middle').style('font-size', '11px').style('fill', 'var(--muted)').text(tot);
+  const fs = Math.max(7, Math.min(11, x.step() * (d3.max(data, tot) >= 100 ? 0.5 : 0.6)));
+  g.filter(d => tot(d) > 0).append('text').attr('x', d => x(d.year) + x.bandwidth() / 2).attr('y', d => y(tot(d)) - 3)
+    .attr('text-anchor', 'middle').style('font-size', fs + 'px').style('fill', 'var(--muted)').text(tot);
   const hit = g.append('rect').attr('x', d => x(d.year) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent');
   hit.on('mousemove', (ev, d) => tip.show(ev, ...tipf(d))).on('click', (ev, d) => tip.show(ev, ...tipf(d))).on('mouseleave', () => tip.hide());
 }
