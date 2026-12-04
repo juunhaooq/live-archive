@@ -108,6 +108,11 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv #about li{font-size:var(--cap);color:var(--muted)}
 .lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .foot{padding:18px 22px}
+.lv .sheet{position:fixed;inset:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 22px 48px;padding-top:env(safe-area-inset-top)}
+.lv .sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--fg)}
+.lv .sheet-bar h2{margin:0;font-size:clamp(1.1rem,4.5vw,1.8rem)}
+.lv .sheet .hb .l,.lv .sheet .tl .l{white-space:normal;overflow:visible}
+.lv .sheet-back{font:inherit;font-size:12px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--fg);background:transparent;color:var(--fg);padding:8px 12px;min-height:36px;cursor:pointer;flex:none}
 .lv .tolog{display:inline-block;margin-top:0;padding:4px 9px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
 .lv .tolog:hover{background:var(--fg);color:var(--bg)}
 .lv #log{scroll-margin-top:60px}
@@ -220,7 +225,11 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <footer class="band dark foot"><div class="stamp">As of 3 Dec 2026</div></footer>
+  <div id="sheet" class="sheet band light" hidden role="dialog" aria-label="Full list">
+    <div class="sheet-bar"><button type="button" class="sheet-back">← Back</button><h2></h2></div>
+    <div class="chart"></div>
+  </div>
+  <footer class="band dark foot"><div class="stamp">As of 4 Dec 2026</div></footer>
 </div>
 
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -272,18 +281,29 @@ function tipFor(el) {
     hide() { t.hidden = true; }
   };
 }
-function moreBtn(el, name, shown, total, what) {
-  if (total <= shown && !OPEN[name]) return;
+const TITLES = {cities: 'All cities', venues: 'All venues', 'bd-bands': 'Most-seen bands & live acts', 'bd-djs': 'Most-seen DJs', timeline: 'Most-seen artists'};
+let SHEET = null;
+function openSheet(title, render) {
+  SHEET = {title, render};
+  const s = document.getElementById('sheet');
+  s.querySelector('h2').textContent = title;
+  const box = s.querySelector('.chart'); box.replaceChildren(); render(box);
+  s.hidden = false; s.scrollTop = 0; document.body.style.overflow = 'hidden';
+  if (!history.state || !history.state.sheet) history.pushState({sheet: 1}, '');
+}
+function closeSheet() { const s = document.getElementById('sheet'); s.hidden = true; document.body.style.overflow = ''; SHEET = null; }
+function moreBtn(el, name, shown, total, what, render) {
+  if (total <= shown || !render) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'more';
-  b.textContent = OPEN[name] ? 'Show fewer' : 'Show all ' + total + ' ' + what;
-  b.addEventListener('click', () => { OPEN[name] = !OPEN[name]; draw(name); });
+  b.textContent = 'See all ' + total + ' ' + what + ' →';
+  b.addEventListener('click', () => openSheet(TITLES[name] || ('All ' + what), render));
   el.append(b);
 }
 function hbar(el, items, color, limit, name, what) {
   el.replaceChildren();
   if (!items.length) { const p = document.createElement('div'); p.className = 'muted'; p.textContent = 'Nothing matches these filters.'; el.append(p); return; }
-  const total = items.length;
-  if (limit && !OPEN[name]) items = items.slice(0, limit);
+  const total = items.length; const allItems = items;
+  if (limit) items = items.slice(0, limit);
   const g = document.createElement('div'); g.className = 'hb'; el.append(g);
   const tip = tipFor(el); const max = d3.max(items, d => d.value) || 1;
   items.forEach(d => {
@@ -294,7 +314,7 @@ function hbar(el, items, color, limit, name, what) {
     [l, t, v].forEach(n => { n.addEventListener('mousemove', ev => tip.show(ev, d.label, d.tip || [fmt(d.value)])); n.addEventListener('click', ev => tip.show(ev, d.label, d.tip || [fmt(d.value)])); n.addEventListener('mouseleave', () => tip.hide()); });
     g.append(l, t, v);
   });
-  if (limit) moreBtn(el, name, items.length, total, what || '');
+  if (limit) moreBtn(el, name, items.length, total, what || '', s => hbar(s, allItems, color, 0));
 }
 function tr(tb) { return tb.appendChild(document.createElement('tr')); }
 function td(t) { return t.appendChild(document.createElement('td')); }
@@ -462,11 +482,12 @@ draw('fests', box => {
 });
 
 // ---- artist timeline
-draw('timeline', box => {
+let TL_FULL = false;
+function drawTL(box) {
   box.replaceChildren();
   const [y0, y1] = yRange();
   const top = d3.rollups(perf(), v => v, x => x.artist || x.act).sort((a, b) => b[1].length - a[1].length || d3.ascending(a[0], b[0]));
-  const nAll = top.length; top.splice(OPEN.timeline ? nAll : 10);
+  const nAll = top.length; top.splice(TL_FULL ? nAll : 10);
   if (!top.length) { box.append(el('div', 'muted', 'Nothing matches these filters.')); return; }
   const pos = y => y1 === y0 ? 50 : 4 + 92 * (y - y0) / (y1 - y0);
   const g = el('div', 'tl'); box.append(g); const tip = tipFor(box);
@@ -487,8 +508,9 @@ draw('timeline', box => {
   const step = (y1 - y0) > 12 ? 4 : (y1 - y0) > 6 ? 2 : 1;
   for (let y = y0; y <= y1; y += step) { const s = el('span', null, "'" + String(y).slice(2)); s.style.left = pos(y) + '%'; ax.append(s); }
   g.append(ax, el('div'));
-  moreBtn(box, 'timeline', top.length, nAll, 'artists');
-});
+  if (!TL_FULL) moreBtn(box, 'timeline', top.length, nAll, 'artists', s => { TL_FULL = true; try { drawTL(s); } finally { TL_FULL = false; } });
+}
+draw('timeline', drawTL);
 
 // ---- full log
 draw('table', tb => {
@@ -520,6 +542,8 @@ draw('table', tb => {
   if (!list.length) { const d = td(tr(tb)); d.colSpan = 8; d.className = 'muted'; d.textContent = 'No shows match.'; }
 });
 
+document.querySelector('.sheet-back').addEventListener('click', () => { if (history.state && history.state.sheet) history.back(); else closeSheet(); });
+addEventListener('popstate', () => { if (SHEET) closeSheet(); });
 // redraw width-based charts when the screen size changes
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => ['years', 'bd-years'].forEach(n => draw(n)), 150); });
 document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) d.querySelectorAll('[data-draw]').forEach(e => draw(e.dataset.draw)); }));
