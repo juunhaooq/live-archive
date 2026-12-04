@@ -108,13 +108,13 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv #about li{font-size:var(--cap);color:var(--muted)}
 .lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .foot{padding:18px 22px}
-.lv .hero{display:grid;grid-template-columns:1fr;gap:14px;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
+.lv .hero{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(28px,8vw,96px);align-items:end;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
 .lv .hero .lab{font-size:var(--cap);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.lv .hnum{font-size:clamp(3rem,13vw,5.2rem);font-weight:700;letter-spacing:-.01em;line-height:.9;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px}
+.lv .hnum{font-size:clamp(3rem,13vw,5.2rem);font-weight:700;letter-spacing:-.01em;line-height:.9;font-variant-numeric:proportional-nums;display:flex;align-items:baseline;gap:8px}
 .lv .hnum small{font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 .lv .hnum2{}
 .lv .hsub{font-size:var(--cap);color:var(--muted);margin-top:6px}
-.lv .hr{border-top:1px solid rgba(127,127,127,.35);padding-top:12px}
+.lv .hr{}
 .lv .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;margin-top:12px}
 .lv .tcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--fg);padding:8px 2px;cursor:default;min-height:44px}
 .lv button.tcard{cursor:pointer}
