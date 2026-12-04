@@ -108,13 +108,13 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv #about li{font-size:var(--cap);color:var(--muted)}
 .lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .foot{padding:18px 22px}
-.lv .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
+.lv .hero{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:16px;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
 .lv .hero .lab{font-size:var(--cap);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .hnum{font-size:clamp(3rem,13vw,5.2rem);font-weight:700;letter-spacing:-.01em;line-height:.9;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px}
 .lv .hnum small{font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
-.lv .hnum2{font-size:clamp(3rem,13vw,5.2rem);justify-content:flex-end;color:var(--muted)}
+.lv .hnum2{}
 .lv .hsub{font-size:var(--cap);color:var(--muted);margin-top:6px}
-.lv .hr{text-align:right}
+.lv .hr{}
 .lv .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;margin-top:12px}
 .lv .tcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--fg);padding:8px 2px;cursor:default;min-height:44px}
 .lv button.tcard{cursor:pointer}
@@ -164,7 +164,7 @@ html{scroll-behavior:smooth}
   <section id="kpis" class="band light" style="padding-top:0">
     <div class="hero">
       <div><div class="lab">All time</div><div class="hnum"><span data-k="shows"></span><small>shows</small></div><div class="hsub"><span data-k="sets"></span> sets seen · <span data-k="abroad"></span> abroad</div></div>
-      <div class="hr"><div class="lab" data-k="cur_year_label"></div><div class="hnum hnum2"><span data-k="yr_shows"></span><small>shows</small></div><div class="hsub"><span data-k="yr_sets"></span> sets</div></div>
+      <div class="hr"><div class="lab" data-k="cur_year_label"></div><div class="hnum hnum2"><span data-k="yr_shows"></span><small>shows</small></div><div class="hsub"><span data-k="yr_sets"></span> sets seen · <span data-k="yr_abroad"></span> abroad</div></div>
     </div>
     <div class="tri">
       <button type="button" class="tcard" data-open="artists"><span class="lab">Artists</span><span class="tnum" data-k="artists"></span><span class="chev" aria-hidden="true">›</span></button>
@@ -368,7 +368,7 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
     days_out: new Set(concerts.flatMap(c => { const s = +pd(c.date); return d3.range(+c.days || 1).map(i => s + i * 864e5); })).size
   };
   const cy = d3.max(concerts, c => +c.year);
-  K.cur_year_label = String(cy); K.yr_shows = concerts.filter(c => +c.year === cy).length; K.yr_sets = perfAll.filter(p => +p.year === cy).length;
+  K.cur_year_label = String(cy); K.yr_shows = concerts.filter(c => +c.year === cy).length; K.yr_abroad = concerts.filter(c => +c.year === cy && c.home === 'Abroad').length; K.yr_sets = perfAll.filter(p => +p.year === cy).length;
   K.first_year = String(d3.min(concerts, c => +c.year));
   document.querySelectorAll('[data-k]').forEach(e => { const v = K[e.dataset.k]; e.textContent = typeof v === 'number' ? fmt(v) : v; });
   const cs = concerts.slice().sort((a, b) => a.date < b.date ? -1 : 1);
