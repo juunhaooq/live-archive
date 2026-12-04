@@ -108,6 +108,41 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv #about li{font-size:var(--cap);color:var(--muted)}
 .lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .foot{padding:18px 22px}
+.lv .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
+.lv .hero .lab{font-size:var(--cap);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lv .hnum{font-size:clamp(3rem,13vw,5.2rem);font-weight:700;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.lv .hnum small{font-size:.24em;font-weight:500;letter-spacing:0;margin-left:6px;color:var(--muted)}
+.lv .hnum2{font-size:clamp(2rem,8vw,3.2rem)}
+.lv .hsub{font-size:var(--cap);color:var(--muted);margin-top:6px}
+.lv .hr{text-align:right}
+.lv .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.lv .tcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--fg);padding:8px 2px;cursor:default;min-height:44px}
+.lv button.tcard{cursor:pointer}
+.lv .tcard .lab{font-size:var(--cap);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lv .tnum{font-size:1.9rem;font-weight:500;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.lv .chev{position:absolute;right:2px;top:6px;font-size:18px;color:var(--muted)}
+.lv .morestats{margin-top:10px}
+.lv .morestats > summary{font-size:var(--cap);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;padding:6px 0}
+.lv .morestats .kpis{margin-top:6px}
+.lv .diary .d{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid rgba(127,127,127,.35)}
+.lv .diary .d:first-child{border-top:1px solid var(--fg)}
+.lv .diary .dt{text-align:center;line-height:1.05;border-right:1px solid rgba(127,127,127,.5);padding-right:12px}
+.lv .diary .dt .m{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.lv .diary .dt .dd{font-size:26px;font-weight:700;letter-spacing:-.03em}
+.lv .diary .dt .yy{font-size:11px;color:var(--muted)}
+.lv .diary .tag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.lv .diary .tt{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.lv .diary .vv,.lv .diary .saw{font-size:var(--cap);color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv #diary .tolog{margin-top:14px;font-size:12px;padding:8px 12px;background:transparent;cursor:pointer;font-family:inherit}
+.lv .vlist .vr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(127,127,127,.3)}
+.lv .vlist .vn{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px solid var(--fg)}
+.lv .vlist .vr:first-child .vn{background:var(--fg);color:var(--bg)}
+.lv .vlist .vt{font-size:14px;font-weight:700;line-height:1.2}
+.lv .vlist .vs{font-size:12px;color:var(--muted)}
+.lv .vlist .vc{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv .vlist .vc small{font-weight:400;color:var(--muted)}
+.lv .legend .best{margin-left:auto;color:var(--fg);font-weight:700}
+.lv .sheet .row{position:sticky;top:64px;z-index:1;background:var(--bg);padding:6px 0}
 .lv .sheet{position:fixed;inset:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 22px 48px;padding-top:env(safe-area-inset-top)}
 .lv .sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 0;margin-bottom:10px;background:var(--bg);border-bottom:1px solid var(--fg)}
 .lv .sheet-bar h2{margin:0;font-size:clamp(1.1rem,4.5vw,1.8rem)}
@@ -126,21 +161,35 @@ html{scroll-behavior:smooth}
     <h1>Jun Hao's<br>Live Archive</h1>
   </header>
 
-  <section id="kpis" class="kpis band light" style="padding-top:0">
-    <div class="card kpi"><div class="lab">Shows logged</div><div class="num" data-k="shows"></div></div>
-    <div class="card kpi"><div class="lab">Sets seen</div><div class="num" data-k="sets"></div></div>
-    <div class="card kpi"><div class="lab">Band sets</div><div class="num" data-k="band_sets"></div></div>
-    <div class="card kpi"><div class="lab">DJ sets</div><div class="num" data-k="dj_sets"></div></div>
-    <div class="card kpi"><div class="lab">Unique artists</div><div class="num" data-k="artists"></div></div>
-    <div class="card kpi"><div class="lab">Days out</div><div class="num" data-k="days_out"></div></div>
-    <div class="card kpi"><div class="lab">Festivals</div><div class="num" data-k="festivals"></div></div>
-    <div class="card kpi"><div class="lab">Venues</div><div class="num" data-k="venues"></div></div>
-    <div class="card kpi"><div class="lab">Cities</div><div class="num" data-k="cities"></div></div>
-    <div class="card kpi"><div class="lab">Countries</div><div class="num" data-k="countries"></div></div>
-    <div class="card kpi"><div class="lab">Shows abroad</div><div class="num" data-k="abroad"></div></div>
+  <section id="kpis" class="band light" style="padding-top:0">
+    <div class="hero">
+      <div><div class="lab">All time</div><div class="hnum"><span data-k="shows"></span><small>shows</small></div><div class="hsub"><span data-k="sets"></span> sets seen</div></div>
+      <div class="hr"><div class="lab" data-k="cur_year_label"></div><div class="hnum hnum2"><span data-k="yr_shows"></span><small>shows</small></div><div class="hsub"><span data-k="yr_sets"></span> sets</div></div>
+    </div>
+    <div class="tri">
+      <button type="button" class="tcard" data-open="artists"><span class="lab">Artists</span><span class="tnum" data-k="artists"></span><span class="chev" aria-hidden="true">›</span></button>
+      <button type="button" class="tcard" data-open="venues"><span class="lab">Venues</span><span class="tnum" data-k="venues"></span><span class="chev" aria-hidden="true">›</span></button>
+      <div class="tcard"><span class="lab">First show</span><span class="tnum" data-k="first_year"></span></div>
+    </div>
+    <details class="morestats">
+      <summary>More stats</summary>
+      <div class="kpis">
+        <div class="card kpi"><div class="lab">Band sets</div><div class="num" data-k="band_sets"></div></div>
+        <div class="card kpi"><div class="lab">DJ sets</div><div class="num" data-k="dj_sets"></div></div>
+        <div class="card kpi"><div class="lab">Days out</div><div class="num" data-k="days_out"></div></div>
+        <div class="card kpi"><div class="lab">Festivals</div><div class="num" data-k="festivals"></div></div>
+        <div class="card kpi"><div class="lab">Cities</div><div class="num" data-k="cities"></div></div>
+        <div class="card kpi"><div class="lab">Countries</div><div class="num" data-k="countries"></div></div>
+        <div class="card kpi"><div class="lab">Shows abroad</div><div class="num" data-k="abroad"></div></div>
+      </div>
+    </details>
   </section>
 
-  <div class="band light" style="padding-top:4px"><a class="tolog" href="#log">Go to full log ↓</a></div>
+  <section id="diary" class="band light" style="padding-top:8px">
+    <h2>Recent shows</h2>
+    <div class="diary" data-draw="diary"></div>
+    <button type="button" class="tolog" id="open-log">See full log · <span data-k="shows"></span> shows →</button>
+  </section>
 
   <section id="facts" class="band dark">
     <h2>The highlights</h2>
@@ -172,7 +221,7 @@ html{scroll-behavior:smooth}
   <div class="grid2 band dark">
     <section>
       <h2>Shows per year</h2>
-      <div class="legend"><span><i style="background:var(--c0)"></i>Malaysia</span><span><i style="background:var(--c1)"></i>Abroad</span></div>
+      <div class="legend"><span><i style="background:var(--c0)"></i>Malaysia</span><span><i style="background:var(--c1)"></i>Abroad</span><span class="best" data-draw="best-year"></span></div>
       <div class="chart tall" data-draw="years"></div>
     </section>
     <section>
@@ -213,17 +262,6 @@ html{scroll-behavior:smooth}
     </section>
   </div>
 
-  <section id="log" class="band light">
-    <h2>The full log</h2>
-    <p class="sub">Every show, newest first. Dates, venues, tours and festival lineups have all been checked.</p>
-    <div class="row"><input class="search" id="q" type="search" placeholder="Search artist, venue, city, tour…" aria-label="Search the log"></div>
-    <div class="tblwrap">
-      <table>
-        <thead><tr><th class="num">#</th><th>Date</th><th>Show</th><th>Tour / era</th><th>Venue</th><th>City</th><th>Type</th><th class="num">Sets</th></tr></thead>
-        <tbody data-draw="table"></tbody>
-      </table>
-    </div>
-  </section>
 
   <div id="sheet" class="sheet band light" hidden role="dialog" aria-label="Full list">
     <div class="sheet-bar"><button type="button" class="sheet-back">← Back</button><h2></h2></div>
@@ -331,7 +369,10 @@ function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.
     countries: new Set(concerts.map(c => c.country)).size, abroad: abroad,
     days_out: new Set(concerts.flatMap(c => { const s = +pd(c.date); return d3.range(+c.days || 1).map(i => s + i * 864e5); })).size
   };
-  document.querySelectorAll('[data-k]').forEach(e => { e.textContent = fmt(K[e.dataset.k]); });
+  const cy = d3.max(concerts, c => +c.year);
+  K.cur_year_label = String(cy); K.yr_shows = concerts.filter(c => +c.year === cy).length; K.yr_sets = perfAll.filter(p => +p.year === cy).length;
+  K.first_year = String(d3.min(concerts, c => +c.year));
+  document.querySelectorAll('[data-k]').forEach(e => { const v = K[e.dataset.k]; e.textContent = typeof v === 'number' ? fmt(v) : v; });
   const cs = concerts.slice().sort((a, b) => a.date < b.date ? -1 : 1);
   const byYear = d3.rollups(cs, v => v.length, c => c.year).sort((a, b) => b[1] - a[1] || b[0] - a[0]);
   const acts = d3.rollups(perfAll, v => v.length, p => p.artist || p.act).sort((a, b) => b[1] - a[1]);
@@ -384,7 +425,6 @@ draw('f-where', sel => {
   sel.onchange = () => { F.where = sel.value; redraw(); };
 });
 document.getElementById('f-kind').addEventListener('change', e => { F.kind = e.target.value; redraw(); });
-document.getElementById('q').addEventListener('input', e => { F.q = e.target.value.trim().toLowerCase(); draw('table'); });
 draw('f-count', e => { e.textContent = fmt(rows().length); });
 
 // ---- stacked bars per year
@@ -414,6 +454,10 @@ function stacked(el, data, years, keys, colors, label, tipf) {
   const hit = g.append('rect').attr('x', d => x(d.year) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent');
   hit.on('mousemove', (ev, d) => tip.show(ev, ...tipf(d))).on('click', (ev, d) => tip.show(ev, ...tipf(d))).on('mouseleave', () => tip.hide());
 }
+draw('best-year', e => {
+  const b = d3.rollups(rows(), v => v.length, r => +r.year).sort((a, c) => c[1] - a[1] || c[0] - a[0])[0];
+  e.textContent = b ? 'Best year: ' + b[0] + ' · ' + b[1] : '';
+});
 draw('years', el => {
   const [y0, y1] = yRange(); const years = d3.range(y0, y1 + 1);
   const by = new Map(years.map(y => [y, {year: y, Malaysia: 0, Abroad: 0, acts: []}]));
@@ -470,7 +514,28 @@ const countBar = (name, keyf, topN, colorf, tipf, what) => draw(name, box => {
 const homeCol = d => d.rows[0].home === 'Malaysia' ? C[0] : C[1];
 countBar('countries', r => r.country, 0, d => d.label === 'Malaysia' ? C[0] : C[1], d => [d.value + ' shows · ' + yrs(d.rows), 'Cities: ' + Array.from(new Set(d.rows.map(r => r.city))).join(', ')]);
 countBar('cities', r => r.city, 8, homeCol, d => [d.value + ' shows · ' + yrs(d.rows), d.rows[0].country], 'cities');
-countBar('venues', r => r.venue, 8, homeCol, d => [d.value + ' shows · ' + d.rows[0].city + ' · ' + yrs(d.rows), d.rows.slice(-4).map(r => r.headliner || r.event).join(', ')], 'venues');
+function vlist(box, items, limit) {
+  box.replaceChildren();
+  if (!items.length) { box.append(el('div', 'muted', 'Nothing matches these filters.')); return; }
+  const shown = limit ? items.slice(0, limit) : items;
+  const list = el('div', 'vlist'); box.append(list);
+  shown.forEach((d, i) => {
+    const r = el('div', 'vr');
+    const txt = el('div'); txt.append(el('div', 'vt', d.label), el('div', 'vs', d.rows[0].city + ', ' + d.rows[0].country + ' · ' + yrs(d.rows)));
+    const c = el('div', 'vc', String(d.value)); c.append(el('small', null, ' show' + (d.value === 1 ? '' : 's')));
+    r.append(el('div', 'vn', String(i + 1)), txt, c); list.append(r);
+  });
+  if (limit) moreBtn(box, 'venues', shown.length, items.length, 'venues', s => vlist(s, items, 0));
+}
+const venueItems = () => d3.rollups(rows(), v => v, r => r.venue).map(([k, v]) => ({label: k, value: v.length, rows: v})).sort((a, b) => b.value - a.value || d3.ascending(a.label, b.label));
+draw('venues', box => vlist(box, venueItems(), 6));
+function artistItems() {
+  return d3.rollups(perf(), v => v, p => p.artist || p.act).map(([k, v]) => ({label: k, value: v.length, tip: [v.length + ' time' + (v.length === 1 ? '' : 's') + ' · ' + yrs(v), Array.from(new Set(v.map(p => p.city))).join(', ')]})).sort((a, b) => b.value - a.value || d3.ascending(a.label, b.label));
+}
+document.querySelectorAll('.tcard[data-open]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.open === 'venues') openSheet('All venues', s => vlist(s, venueItems(), 0));
+  else openSheet('All artists', s => hbar(s, artistItems(), C[0], 0));
+}));
 countBar('genres', r => r.genre, 0, () => C[2], d => [d.value + ' shows', d.rows.slice(-5).map(r => r.headliner || r.event).join(', ')]);
 
 // ---- festivals
@@ -512,10 +577,9 @@ function drawTL(box) {
 }
 draw('timeline', drawTL);
 
-// ---- full log
-draw('table', tb => {
+// ---- full log (opens as its own page)
+function fillLog(tb, q) {
   tb.replaceChildren();
-  const q = F.q;
   const list = rows().filter(r => !q || [r.event, r.acts, r.venue, r.city, r.country, r.tour, r.genre].join(' ').toLowerCase().includes(q)).sort((a, b) => a.date < b.date ? 1 : -1);
   list.forEach(r => {
     const t = tr(tb);
@@ -540,7 +604,33 @@ draw('table', tb => {
     c(r.sets, 'num');
   });
   if (!list.length) { const d = td(tr(tb)); d.colSpan = 8; d.className = 'muted'; d.textContent = 'No shows match.'; }
+}
+function renderLog(box) {
+  const row = el('div', 'row'); const inp = el('input', 'search'); inp.type = 'search'; inp.placeholder = 'Search artist, venue, city, tour…'; inp.setAttribute('aria-label', 'Search the log');
+  row.append(inp); box.append(row);
+  const wrap = el('div', 'tblwrap'); wrap.style.maxHeight = 'none'; box.append(wrap);
+  const table = el('table'); wrap.append(table);
+  const head = el('thead'); const hr = el('tr'); head.append(hr);
+  [['#', 'num'], ['Date'], ['Show'], ['Tour / era'], ['Venue'], ['City'], ['Type'], ['Sets', 'num']].forEach(([h, c]) => hr.append(el('th', c || null, h)));
+  const tb = el('tbody'); table.append(head, tb);
+  fillLog(tb, '');
+  inp.addEventListener('input', () => fillLog(tb, inp.value.trim().toLowerCase()));
+}
+draw('diary', box => {
+  box.replaceChildren();
+  const mf = d3.utcFormat('%b');
+  concerts.slice().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 5).forEach(r => {
+    const d = el('div', 'd'); const dt = el('div', 'dt'); const x = pd(r.date);
+    dt.append(el('div', 'm', mf(x)), el('div', 'dd', String(x.getUTCDate())), el('div', 'yy', String(x.getUTCFullYear())));
+    const body = el('div');
+    if (r.kind === 'Festival') body.append(el('div', 'tag', 'Festival'));
+    body.append(el('div', 'tt', bar(r.event)), el('div', 'vv', r.venue + ' · ' + r.city));
+    const acts = r.acts.split(' / ').filter(Boolean);
+    if (acts.length > 1 || acts[0] !== r.event) body.append(el('div', 'saw', 'Saw ' + acts.join(', ')));
+    d.append(dt, body); box.append(d);
+  });
 });
+document.getElementById('open-log').addEventListener('click', () => openSheet('The full log', renderLog));
 
 document.querySelector('.sheet-back').addEventListener('click', () => { if (history.state && history.state.sheet) history.back(); else closeSheet(); });
 addEventListener('popstate', () => { if (SHEET) closeSheet(); });
