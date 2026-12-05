@@ -66,6 +66,11 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv .legend{display:flex;gap:16px;font-size:var(--cap);color:var(--muted);margin-bottom:8px}
 .lv .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 .lv .tip{position:absolute;pointer-events:none;background:#fff;color:#151515;border:1px solid #151515;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:6px 9px;font-size:var(--cap);line-height:1.4;max-width:240px;z-index:10}
+.lv .ag-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 6px;padding-top:6px;border-top:1px solid var(--fg);display:flex;justify-content:space-between}
+.lv .ag-h span{color:var(--muted);font-weight:400}
+.lv .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:14px}
+.lv .ag div{font-size:13px;line-height:1.25;padding:5px 0;border-bottom:1px solid rgba(127,127,127,.2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
+.lv .ag-q{margin-bottom:4px}
 .lv .tip b{font-weight:700}
 .lv .tip .m{color:#55534f}
 .lv .axis text{fill:var(--muted);font-size:11px}
@@ -265,7 +270,7 @@ html{scroll-behavior:smooth}
     <div class="sheet-bar"><button type="button" class="sheet-back">← Back</button><h2></h2></div>
     <div class="chart"></div>
   </div>
-  <footer class="band dark foot"><div class="stamp">As of 4 Dec 2026</div></footer>
+  <footer class="band dark foot"><div class="stamp">As of 5 Dec 2026</div></footer>
 </div>
 
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -470,11 +475,40 @@ draw('bd-years', el => {
   stacked(el, Array.from(by.values()), years, ['band', 'dj'], [C[2], C[3]], 'Sets per year, bands vs DJs',
     d => [d.year + ': ' + (d.band + d.dj) + ' sets', ['Bands & live acts ' + d.band + ' · DJs ' + d.dj].concat(d.djs.length ? ['DJs: ' + Array.from(new Set(d.djs)).slice(0, 8).join(', ')] : [])]);
 });
+function agrid(box, items) {
+  box.replaceChildren();
+  const row = document.createElement('div'); row.className = 'row ag-q';
+  const inp = document.createElement('input'); inp.className = 'search'; inp.type = 'search'; inp.placeholder = 'Find an artist…'; inp.setAttribute('aria-label', 'Find an artist');
+  row.append(inp); box.append(row);
+  const out = document.createElement('div'); box.append(out);
+  const tip = tipFor(box);
+  const paint = q => {
+    out.replaceChildren();
+    const list = items.filter(d => !q || d.label.toLowerCase().includes(q));
+    if (!list.length) { const p = document.createElement('div'); p.className = 'muted'; p.textContent = 'No artists match.'; out.append(p); return; }
+    d3.groups(list, d => d.value).sort((a, b) => b[0] - a[0]).forEach(([n, g]) => {
+      const h = document.createElement('div'); h.className = 'ag-h';
+      h.append(document.createTextNode(n === 1 ? 'Seen once' : 'Seen ' + n + ' times'));
+      const c = document.createElement('span'); c.textContent = g.length + (g.length === 1 ? ' artist' : ' artists'); h.append(c);
+      const grid = document.createElement('div'); grid.className = 'ag';
+      g.sort((a, b) => d3.ascending(a.label.toLowerCase(), b.label.toLowerCase())).forEach(d => {
+        const cell = document.createElement('div'); cell.textContent = d.label;
+        const show = ev => tip.show(ev, d.label, d.tip || []);
+        cell.addEventListener('mousemove', show); cell.addEventListener('click', show); cell.addEventListener('mouseleave', () => tip.hide());
+        grid.append(cell);
+      });
+      out.append(h, grid);
+    });
+  };
+  paint('');
+  inp.addEventListener('input', () => paint(inp.value.trim().toLowerCase()));
+}
 const bdTop = (name, isDJ, color, what) => draw(name, el => {
   const items = d3.rollups(perf().filter(p => (p.act_type === 'DJ') === isDJ), v => v, p => p.artist || p.act)
     .map(([k, v]) => ({label: k, value: v.length, tip: [v.length + ' time' + (v.length === 1 ? '' : 's') + ' · ' + yrs(v), Array.from(new Set(v.map(p => p.city))).join(', ')]}))
     .sort((a, b) => b.value - a.value || d3.ascending(a.label, b.label));
   hbar(el, items, color, 8, name, what);
+  const mb = el.querySelector(':scope > button.more'); if (mb) { const nb = mb.cloneNode(true); nb.addEventListener('click', () => openSheet(what === 'DJs' ? 'Most-seen DJs' : 'Most-seen bands & live acts', s => agrid(s, items))); mb.replaceWith(nb); }
 });
 bdTop('bd-bands', false, C[2], 'bands & live acts');
 bdTop('bd-djs', true, C[3], 'DJs');
@@ -532,7 +566,7 @@ function artistItems() {
 }
 document.querySelectorAll('.tcard[data-open]').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.open === 'venues') openSheet('All venues', s => vlist(s, venueItems(), 0));
-  else openSheet('All artists', s => hbar(s, artistItems(), C[0], 0));
+  else openSheet('All artists', s => agrid(s, artistItems()));
 }));
 countBar('genres', r => r.genre, 0, () => C[2], d => [d.value + ' shows', d.rows.slice(-5).map(r => r.headliner || r.event).join(', ')]);
 
