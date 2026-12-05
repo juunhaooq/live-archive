@@ -71,6 +71,10 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv .ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:14px}
 .lv .ag div{font-size:13px;line-height:1.25;padding:5px 0;border-bottom:1px solid rgba(127,127,127,.2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:default}
 .lv .ag-q{margin-bottom:4px}
+.lv .az{position:fixed;right:2px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;padding:4px 2px;touch-action:none;user-select:none;-webkit-user-select:none}
+.lv .az b{font-size:11px;font-weight:700;line-height:1;padding:2px 6px;color:var(--fg);cursor:pointer}
+.lv .az b.off{color:var(--muted);opacity:.35}
+.lv .sheet:has(.az){padding-right:30px}
 .lv .ag small{color:var(--muted);font-size:11px}
 .lv .tip b{font-weight:700}
 .lv .tip .m{color:#55534f}
@@ -490,7 +494,7 @@ function agrid(box, items) {
     const key = d => { const c = d.label.replace(/^the\s+/i, '').normalize('NFD').charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : '#'; };
     d3.groups(list, key).sort((a, b) => a[0] === '#' ? -1 : b[0] === '#' ? 1 : d3.ascending(a[0], b[0])).forEach(([k, g]) => {
       const h = document.createElement('div'); h.className = 'ag-h';
-      h.append(document.createTextNode(k));
+      h.dataset.k = k; h.append(document.createTextNode(k));
       const c = document.createElement('span'); c.textContent = g.length + (g.length === 1 ? ' artist' : ' artists'); h.append(c);
       const grid = document.createElement('div'); grid.className = 'ag';
       g.sort((a, b) => d3.ascending(a.label.replace(/^the\s+/i, '').toLowerCase(), b.label.replace(/^the\s+/i, '').toLowerCase())).forEach(d => {
@@ -502,7 +506,20 @@ function agrid(box, items) {
       });
       out.append(h, grid);
     });
+    nav.querySelectorAll('b').forEach(b => b.classList.toggle('off', !out.querySelector('.ag-h[data-k="' + b.textContent + '"]')));
   };
+  const nav = document.createElement('div'); nav.className = 'az'; nav.setAttribute('aria-label', 'Jump to letter');
+  '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(L => { const b = document.createElement('b'); b.textContent = L; nav.append(b); });
+  box.append(nav);
+  const jump = L => {
+    const h = out.querySelector('.ag-h[data-k="' + L + '"]'); if (!h) return;
+    const sc = box.closest('.sheet'); const bar = sc.querySelector('.sheet-bar');
+    sc.scrollTop += h.getBoundingClientRect().top - sc.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - row.offsetHeight - 14;
+  };
+  const pick = (x, y) => { const el = document.elementFromPoint(x, y); if (el && el.parentNode === nav && !el.classList.contains('off')) jump(el.textContent); };
+  nav.addEventListener('click', e => pick(e.clientX, e.clientY));
+  nav.addEventListener('touchstart', e => { const t = e.touches[0]; pick(t.clientX, t.clientY); e.preventDefault(); }, {passive: false});
+  nav.addEventListener('touchmove', e => { const t = e.touches[0]; pick(t.clientX, t.clientY); e.preventDefault(); }, {passive: false});
   paint('');
   inp.addEventListener('input', () => paint(inp.value.trim().toLowerCase()));
 }
