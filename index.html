@@ -118,12 +118,12 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 .lv #about li{font-size:var(--cap);color:var(--muted)}
 .lv .stamp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .foot{padding:18px 22px}
-.lv .hero{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(28px,8vw,96px);align-items:end;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
+.lv .hero{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:clamp(28px,8vw,96px);align-items:start;border-top:2px solid var(--fg);border-bottom:1px solid var(--fg);padding:14px 0 12px}
 .lv .hero .lab{font-size:var(--cap);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .lv .hnum{font-size:clamp(3rem,13vw,5.2rem);font-weight:700;letter-spacing:-.01em;line-height:.9;font-variant-numeric:proportional-nums;display:flex;align-items:baseline;gap:8px}
 .lv .hnum small{font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 .lv .hnum2{}
-.lv .hsub{font-size:var(--cap);color:var(--muted);margin-top:6px}
+.lv .hsub{font-size:var(--cap);color:var(--muted);margin-top:6px;white-space:nowrap}
 .lv .hr{}
 .lv .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;margin-top:12px}
 .lv .tcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;color:var(--fg);background:transparent;border:0;border-top:1px solid var(--fg);padding:8px 2px;cursor:default;min-height:44px}
@@ -173,8 +173,8 @@ html{scroll-behavior:smooth}
 
   <section id="kpis" class="band light" style="padding-top:0">
     <div class="hero">
-      <div><div class="lab">All time</div><div class="hnum"><span data-k="shows"></span><small>shows</small></div><div class="hsub"><span data-k="sets"></span> sets seen · <span data-k="abroad"></span> abroad</div></div>
-      <div class="hr"><div class="lab" data-k="cur_year_label"></div><div class="hnum hnum2"><span data-k="yr_shows"></span><small>shows</small></div><div class="hsub"><span data-k="yr_sets"></span> sets seen · <span data-k="yr_abroad"></span> abroad</div></div>
+      <div><div class="lab">All time</div><div class="hnum"><span data-k="shows"></span><small>shows</small></div><div class="hsub"><span data-k="sets"></span> sets · <span data-k="abroad"></span> abroad</div></div>
+      <div class="hr"><div class="lab" data-k="cur_year_label"></div><div class="hnum hnum2"><span data-k="yr_shows"></span><small>shows</small></div><div class="hsub"><span data-k="yr_sets"></span> sets · <span data-k="yr_abroad"></span> abroad</div></div>
     </div>
     <div class="tri">
       <button type="button" class="tcard" data-open="artists"><span class="lab">Artists</span><span class="tnum" data-k="artists"></span><span class="chev" aria-hidden="true">›</span></button>
@@ -275,7 +275,7 @@ html{scroll-behavior:smooth}
     <div class="sheet-bar"><button type="button" class="sheet-back">← Back</button><h2></h2></div>
     <div class="chart"></div>
   </div>
-  <footer class="band dark foot"><div class="stamp">As of 6 Dec 2026</div></footer>
+  <footer class="band dark foot"><div class="stamp">As of 7 Dec 2026</div></footer>
 </div>
 
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
